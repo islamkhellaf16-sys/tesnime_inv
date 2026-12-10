@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>دعوة زفاف تسنيم وعبد الرحيم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@400;600;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#fbf6ec;
+  --silk:#f4ead8;
+  --cream:#fffaf0;
+  --gold:#b8914a;
+  --gold-hi:#e8c77a;
+  --gold-deep:#7a5a24;
+  --sage:#9fae98;
+  --sage-deep:#5d6f5a;
+  --blush:#e9c9bd;
+  --ink:#3a2e21;
+  --muted:#7d6c56;
+  --glass:rgba(255,250,240,.55);
+  --glass-border:rgba(184,145,74,.35);
+  --shadow:0 20px 60px -20px rgba(90,60,20,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:"Tajawal",system-ui,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #fff8e8 0%, transparent 60%),
+    radial-gradient(900px 500px at 110% 20%, #eef0e6 0%, transparent 60%),
+    linear-gradient(180deg,var(--ivory),var(--silk));
+  min-height:100vh;
+  overflow-x:hidden;
+  line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+}
+body.locked{overflow:hidden;height:100vh}
+h1,h2,h3{font-family:"Aref Ruqaa","Amiri",serif;font-weight:700;line-height:1.5}
+.calli{font-family:"Aref Ruqaa","Amiri",serif}
+.kufi{font-family:"Reem Kufi",sans-serif}
+.serif{font-family:"Amiri",serif}
+/* ---------- Particles ---------- */
+#particles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+/* ---------- Cover / Envelope ---------- */
+#cover{
+  position:fixed;inset:0;z-index:100;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:22px;
+  background:
+    radial-gradient(circle at 50% 35%, #3f4a3b 0%, #26301f 55%, #161d13 100%);
+  transition:opacity 1.1s ease, visibility 1.1s;
+  padding:24px;
+}
+#cover.gone{opacity:0;visibility:hidden}
+#cover .hint{
+  font-family:"Amiri",serif;color:#e9dcc0;font-size:1.05rem;letter-spacing:.5px;
+  opacity:.85;animation:breathe 3s ease-in-out infinite;text-align:center;
+}
+@keyframes breathe{0%,100%{opacity:.45}50%{opacity:1}}
+.envelope-wrap{perspective:1400px;width:min(88vw,430px);aspect-ratio:1.45;position:relative;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.envelope-wrap:hover{transform:translateY(-4px)}
+.envelope-wrap:active{transform:scale(.99)}
+.envelope{position:absolute;inset:0;transform-style:preserve-3d}
+.card-letter{
+  position:absolute;left:6%;right:6%;top:8%;bottom:10%;
+  background:linear-gradient(180deg,#fffdf7,#f6ecd6);
+  border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.35);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  transition:transform 1.2s cubic-bezier(.3,.7,.2,1) .35s;
+  text-align:center;color:var(--ink);
+}
+.card-letter::before{
+  content:"";position:absolute;inset:10px;border:1px solid rgba(184,145,74,.55);border-radius:4px;
+}
+.card-letter .small{font-family:"Amiri",serif;font-size:.9rem;color:var(--muted)}
+.card-letter .names{font-family:"Aref Ruqaa",serif;font-size:clamp(1.5rem,6vw,2.1rem);color:var(--gold-deep)}
+.card-letter .date{font-family:"Tajawal",sans-serif;font-size:.85rem;letter-spacing:1px;color:var(--sage-deep)}
+.env-body{
+  position:absolute;inset:0;border-radius:8px;
+  background:linear-gradient(145deg,#2b3524,#1d2517 60%,#263020);
+  box-shadow:0 30px 60px rgba(0,0,0,.5), inset 0 0 0 1px rgba(232,199,122,.2);
+  z-index:3;overflow:hidden;
+}
+.env-body::before,.env-body::after{
+  content:"";position:absolute;top:0;bottom:0;width:50%;
+  background:linear-gradient(135deg,#34402c,#222b1a);
+}
+.env-body::before{right:0;clip-path:polygon(100% 0,100% 100%,0 50%)}
+.env-body::after{left:0;clip-path:polygon(0 0,0 100%,100% 50%)}
+.env-bottom{
+  position:absolute;left:0;right:0;bottom:0;height:60%;z-index:4;
+  background:linear-gradient(135deg,#3a4731,#252e1c);
+  clip-path:polygon(0 100%,50% 30%,100% 100%);
+}
+.env-flap{
+  position:absolute;left:0;right:0;top:0;height:55%;z-index:5;
+  background:linear-gradient(180deg,#414f36,#2a3420);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top center;
+  transition:transform 1s cubic-bezier(.6,.05,.2,1), z-index 0s .5s;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));
+}
+.env-flap::after{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(45deg,rgba(232,199,122,.06) 0 2px,transparent 2px 10px);
+  clip-path:inherit;
+}
+.seal{
+  position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;z-index:7;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 35% 30%, #fff1b8 0%, #e8c77a 22%, #b8914a 60%, #7a5a24 100%);
+  box-shadow:0 8px 18px rgba(0,0,0,.45), inset 0 0 0 3px rgba(122,90,36,.5), inset 0 0 0 6px rgba(255,236,170,.35);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .6s ease, opacity .6s ease;
+  animation:sealPulse 2.8s ease-in-out infinite;
+}
+.seal::before{
+  content:"";position:absolute;inset:8px;border-radius:50%;
+  border:1px dashed rgba(90,60,20,.55);
+}
+.seal span{
+  font-family:"Aref Ruqaa",serif;color:#4a3414;font-size:.95rem;line-height:1.1;text-align:center;
+  text-shadow:0 1px 0 rgba(255,255,255,.4);
+}
+.seal svg{position:absolute;width:44px;height:44px;opacity:.35}
+@keyframes sealPulse{
+  0%,100%{box-shadow:0 8px 18px rgba(0,0,0,.45),0 0 0 0 rgba(232,199,122,.5)}
+  50%{box-shadow:0 8px 18px rgba(0,0,0,.45),0 0 0 14px rgba(232,199,122,0)}
+}
+.envelope-wrap.opening .env-flap{transform:rotateX(180deg);z-index:1}
+.envelope-wrap.opening .seal{transform:scale(.2) rotate(-40deg);opacity:0;animation:none}
+.envelope-wrap.opening .card-letter{transform:translateY(-52%)}
+.envelope-wrap.opening .env-body{box-shadow:none}
+/* ---------- Main ---------- */
+#invite{opacity:0;transform:translateY(20px);transition:opacity 1.2s ease .2s, transform 1.2s ease .2s;position:relative;z-index:1}
+#invite.show{opacity:1;transform:none}
+section{position:relative;padding:72px 22px;max-width:760px;margin:0 auto;text-align:center}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+.glass{
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  backdrop-filter:blur(14px) saturate(140%);
+  border:1px solid var(--glass-border);
+  border-radius:26px;
+  box-shadow:var(--shadow);
+  position:relative;
+}
+/* Arabesque border frame */
+.arabesque{position:relative;padding:34px 22px;border-radius:26px;overflow:hidden}
+.arabesque::before{
+  content:"";position:absolute;inset:10px;border-radius:18px;
+  border:1px solid rgba(184,145,74,.45);pointer-events:none;
+}
+.corner{position:absolute;width:64px;height:64px;color:var(--gold);opacity:.85;pointer-events:none}
+.corner.tl{top:4px;left:4px}.corner.tr{top:4px;right:4px;transform:scaleX(-1)}
+.corner.bl{bottom:4px;left:4px;transform:scaleY(-1)}.corner.br{bottom:4px;right:4px;transform:scale(-1,-1)}
+/* Hero */
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 22px 60px}
+.hero .bism{font-family:"Amiri",serif;font-size:1.25rem;color:var(--sage-deep);margin-bottom:8px}
+.hero .ornament{width:min(78vw,320px);color:var(--gold);margin:12px auto}
+.hero .names{
+  font-family:"Aref Ruqaa",serif;font-weight:700;
+  font-size:clamp(2.6rem,12vw,5.4rem);line-height:1.5;
+  background:linear-gradient(120deg,#7a5a24 0%,#b8914a 30%,#f2d68a 50%,#b8914a 70%,#7a5a24 100%);
+  background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shimmer 6s linear infinite;
+  transform:translateY(var(--py,0px));
+}
+@keyframes shimmer{from{background-position:0% 50%}to{background-position:200% 50%}}
+.hero .amp{font-family:"Amiri",serif;color:var(--gold);font-size:1.8rem;margin:0 .3em}
+.hero .lead{font-family:"Amiri",serif;font-size:1.2rem;color:var(--muted);margin-top:8px}
+.scroll-cue{margin-top:34px;color:var(--gold-deep);font-size:.9rem;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.8}
+.scroll-cue i{display:block;width:22px;height:34px;border:1.5px solid var(--gold);border-radius:12px;position:relative}
+.scroll-cue i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:wheel 1.8s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+/* Typography blocks */
+.eyebrow{font-family:"Tajawal",sans-serif;letter-spacing:3px;color:var(--sage-deep);font-size:.85rem;font-weight:500}
+.title{font-size:clamp(1.9rem,7vw,2.6rem);color:var(--gold-deep);margin:10px 0 18px}
+.poem{font-family:"Amiri",serif;font-size:clamp(1.15rem,4.4vw,1.45rem);line-height:2.2;color:var(--ink)}
+.poem .hl{color:var(--gold-deep);font-weight:700}
+.divider{display:flex;align-items:center;gap:12px;justify-content:center;margin:22px auto;width:min(70%,300px);color:var(--gold)}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.divider svg{width:22px;height:22px}
+/* Countdown */
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.cd-item{padding:18px 6px 14px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.7),rgba(244,234,216,.55));border:1px solid var(--glass-border);box-shadow:0 10px 24px -14px rgba(90,60,20,.4);position:relative;overflow:hidden}
+.cd-item .num{font-family:"Reem Kufi",sans-serif;font-size:clamp(1.6rem,7vw,2.4rem);font-weight:700;color:var(--gold-deep);display:block;font-variant-numeric:tabular-nums;transition:transform .35s ease, opacity .35s ease}
+.cd-item .num.tick{animation:tick .45s ease}
+@keyframes tick{0%{transform:translateY(-8px);opacity:.2}100%{transform:none;opacity:1}}
+.cd-item .lbl{font-size:.85rem;color:var(--muted);margin-top:4px}
+.cd-msg{margin-top:16px;font-family:"Amiri",serif;color:var(--sage-deep);font-size:1.1rem;min-height:1.6em}
+/* Details */
+.details{display:grid;gap:14px;margin-top:26px;text-align:center}
+.detail{padding:20px 18px;border-radius:22px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.detail .ico{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff8e4,#ecdcb6);border:1px solid var(--glass-border);color:var(--gold-deep);margin-bottom:4px}
+.detail .ico svg{width:24px;height:24px}
+.detail h3{font-size:1.15rem;color:var(--sage-deep);font-family:"Tajawal",sans-serif;font-weight:500;letter-spacing:.5px}
+.detail p{font-family:"Amiri",serif;font-size:1.35rem;color:var(--ink);font-weight:700}
+/* Venue map */
+.venue{margin-top:26px;padding:30px 22px 26px;text-align:center}
+.venue .pin{width:70px;height:70px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#9fae98,#5d6f5a);color:#fffaf0;box-shadow:0 12px 24px -10px rgba(60,80,55,.6);animation:float 4s ease-in-out infinite}
+.venue .pin svg{width:32px;height:32px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.venue .vname{font-family:"Reem Kufi",sans-serif;font-size:1.3rem;color:var(--gold-deep);font-weight:600;margin-top:8px}
+.venue .vaddr{color:var(--muted);font-size:1rem}
+.venue .mapgrid{
+  margin:18px auto 0;height:140px;border-radius:18px;position:relative;overflow:hidden;
+  background:
+    linear-gradient(90deg,transparent 48%,rgba(184,145,74,.35) 49%,rgba(184,145,74,.35) 51%,transparent 52%),
+    linear-gradient(0deg,transparent 48%,rgba(184,145,74,.35) 49%,rgba(184,145,74,.35) 51%,transparent 52%),
+    linear-gradient(135deg,#e9efe2,#f5ead3);
+  background-size:auto,auto,auto;
+  border:1px solid var(--glass-border);
+}
+.venue .mapgrid::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 8px rgba(184,145,74,.25);animation:ping 2.2s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(184,145,74,.5)}100%{box-shadow:0 0 0 22px rgba(184,145,74,0)}}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  margin-top:20px;padding:15px 30px;border-radius:999px;border:none;cursor:pointer;
+  font-family:"Tajawal",sans-serif;font-weight:700;font-size:1.05rem;color:#fffaf0;text-decoration:none;
+  background:linear-gradient(120deg,#7a5a24,#b8914a 45%,#e8c77a 60%,#b8914a 80%,#7a5a24);
+  background-size:200% 100%;
+  box-shadow:0 14px 28px -12px rgba(122,90,36,.8), inset 0 1px 0 rgba(255,255,255,.4);
+  transition:transform .25s ease, box-shadow .25s ease, background-position .6s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:hover{background-position:100% 0;transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px}
+.btn.ghost{background:transparent;color:var(--gold-deep);border:1px solid var(--gold);box-shadow:none}
+.btn.ghost:hover{background:rgba(232,199,122,.15)}
+/* Gallery */
+.gallery-title{margin-bottom:6px}
+.carousel{position:relative;margin-top:22px;height:min(118vw,470px);perspective:1200px}
+.slides{position:relative;width:100%;height:100%}
+.slide{
+  position:absolute;inset:0;margin:auto;width:min(78%,330px);height:88%;
+  border-radius:26px;overflow:hidden;
+  border:6px solid #fffaf0;box-shadow:0 24px 40px -18px rgba(70,45,15,.55), 0 0 0 1px var(--glass-border);
+  background:var(--bg,#e9dcc0);
+  transition:transform .9s cubic-bezier(.2,.7,.2,1), opacity .9s ease, filter .9s ease;
+  opacity:0;transform:translateX(60%) scale(.8) rotateY(-18deg);filter:blur(3px);
+  cursor:pointer;
+}
+.slide.active{opacity:1;transform:none;filter:none;z-index:3}
+.slide.prev{opacity:.55;transform:translateX(-38%) scale(.84) rotateY(14deg);z-index:2;filter:blur(1px)}
+.slide.next{opacity:.55;transform:translateX(38%) scale(.84) rotateY(-14deg);z-index:2;filter:blur(1px)}
+.slide .art{position:absolute;inset:0;background:var(--art)}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.slide.has-img img{display:block}
+.slide.has-img .art{display:none}
+.slide .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 16px 14px;background:linear-gradient(0deg,rgba(30,22,12,.7),transparent);color:#fffaf0;font-family:"Amiri",serif;font-size:1.05rem;text-align:center}
+.slide .up{position:absolute;top:12px;right:12px;background:rgba(255,250,240,.85);color:var(--gold-deep);border-radius:999px;padding:6px 12px;font-size:.8rem;font-family:"Tajawal",sans-serif;font-weight:500;cursor:pointer;z-index:4;border:none}
+.arrow{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--glass-border);background:rgba(255,250,240,.75);color:var(--gold-deep);cursor:pointer;
+  display:grid;place-items:center;box-shadow:var(--shadow);transition:transform .2s;
+}
+.arrow:hover{transform:translateY(-50%) scale(1.08)}
+.arrow svg{width:20px;height:20px}
+.arrow.r{right:4px}.arrow.l{left:4px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.dots button{width:9px;height:9px;border-radius:99px;border:none;background:rgba(184,145,74,.35);cursor:pointer;transition:width .35s ease, background .35s}
+.dots button.on{width:26px;background:var(--gold)}
+.gallery-note{font-size:.9rem;color:var(--muted);margin-top:12px}
+/* Etiquette */
+.etiquette{padding:36px 24px 30px;margin-top:10px;text-align:center}
+.etiquette h3{font-size:1.6rem;color:var(--gold-deep);margin-bottom:14px}
+.rules{list-style:none;display:grid;gap:12px;margin-top:10px;text-align:right}
+.rules li{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.5);border:1px solid rgba(184,145,74,.25);font-family:"Amiri",serif;font-size:1.12rem;line-height:1.9}
+.rules .ri{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f3dede,#e9c9bd);color:#8a5a4c}
+.rules .ri svg{width:22px;height:22px}
+.rules small{display:block;font-family:"Tajawal",sans-serif;color:var(--sage-deep);font-size:.85rem;margin-top:2px}
+/* Closing */
+.closing{padding:60px 22px 110px}
+.closing .big{font-family:"Aref Ruqaa",serif;font-size:clamp(1.8rem,7vw,2.6rem);color:var(--gold-deep);line-height:1.8}
+.closing .sig{font-family:"Amiri",serif;color:var(--muted);margin-top:12px;font-size:1.15rem}
+.closing .flower{width:120px;margin:18px auto 0;color:var(--sage-deep);opacity:.9}
+/* Audio toggle */
+#audioBtn{
+  position:fixed;left:16px;bottom:18px;z-index:60;width:52px;height:52px;border-radius:50%;border:1px solid var(--glass-border);
+  background:rgba(255,250,240,.75);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  color:var(--gold-deep);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow);
+  opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .6s ease, transform .6s ease;
+}
+#audioBtn.show{opacity:1;transform:none;pointer-events:auto}
+#audioBtn svg{width:22px;height:22px}
+#audioBtn .wave{transition:opacity .4s}
+#audioBtn.on .mute{display:none}
+#audioBtn:not(.on) .wave{display:none}
+#audioBtn.on::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--gold);animation:ping 2s ease-out infinite}
+.toast{position:fixed;bottom:86px;left:50%;transform:translate(-50%,20px);background:rgba(58,46,33,.9);color:#fffaf0;padding:10px 18px;border-radius:999px;font-size:.92rem;opacity:0;transition:.4s;pointer-events:none;z-index:70;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* Responsive */
+@media (min-width:768px){
+  section{padding:96px 40px}
+  .details{grid-template-columns:repeat(3,1fr)}
+  .countdown{gap:16px}
+  .slide{width:min(56%,380px)}
+  .carousel{height:520px}
+  .poem{font-size:1.55rem}
+}
+@media (max-width:360px){
+  .countdown{gap:6px}
+  .cd-item{padding:14px 2px 10px}
+  .cd-item .lbl{font-size:.75rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body class="locked">
+<canvas id="particles" aria-hidden="true"></canvas>
+<!-- ===== Cover / Envelope ===== -->
+<div id="cover" role="dialog" aria-label="دعوة زفاف">
+  <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="افتح الدعوة">
+    <div class="envelope">
+      <div class="card-letter">
+        <div class="small">بسم الله الرحمن الرحيم</div>
+        <div class="names">تسنيم &amp; عبد الرحيم</div>
+        <div class="date">14 . 12 . 2026</div>
+      </div>
+      <div class="env-body"></div>
+      <div class="env-bottom"></div>
+      <div class="env-flap"></div>
+      <div class="seal" id="seal">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4l8 14 16-6-2 17 17 2-8 15 12 12-14 8 4 16-17 1-3 17-14-9-10 14-10-14-14 9-3-17-17-1 4-16-14-8 12-12-8-15 17-2-2-17 16 6z" fill="none" stroke="#4a3414" stroke-width="2"/></svg>
+        <span>ت&amp;ع</span>
+      </div>
+    </div>
+  </div>
+  <div class="hint">المسْ الختمَ الذهبيّ لتُفتحَ الدعوة</div>
+</div>
+<!-- ===== Invitation ===== -->
+<main id="invite">
+  <!-- Hero -->
+  <header class="hero">
+    <div class="bism">بسم الله الرحمن الرحيم</div>
+    <svg class="ornament" viewBox="0 0 400 60" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M10 30 H150"/><path d="M250 30 H390"/>
+        <path d="M200 8 C188 22,212 38,200 52 C188 38,212 22,200 8Z"/>
+        <circle cx="200" cy="30" r="5"/>
+        <path d="M150 30 q12 -14 24 0 q-12 14 -24 0"/><path d="M226 30 q12 -14 24 0 q-12 14 -24 0"/>
+      </g>
+    </svg>
+    <h1 class="names" id="heroNames">تسنيم<span class="amp">&amp;</span>عبد الرحيم</h1>
+    <p class="lead">أهلاً بكم في ليلةٍ تتزيّن بالفرح والدعاء</p>
+    <div class="scroll-cue"><i></i>مرّروا إلى الداخل</div>
+  </header>
+  <!-- Opening invitation poem -->
+  <section>
+    <div class="glass arabesque reveal">
+      <svg class="corner tl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 62 C2 30 30 2 62 2"/><path d="M2 40 C12 36 16 26 14 14 C26 16 36 12 40 2"/><circle cx="20" cy="20" r="4"/></svg>
+      <svg class="corner tr" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 62 C2 30 30 2 62 2"/><path d="M2 40 C12 36 16 26 14 14 C26 16 36 12 40 2"/><circle cx="20" cy="20" r="4"/></svg>
+      <svg class="corner bl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 62 C2 30 30 2 62 2"/><path d="M2 40 C12 36 16 26 14 14 C26 16 36 12 40 2"/><circle cx="20" cy="20" r="4"/></svg>
+      <svg class="corner br" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 62 C2 30 30 2 62 2"/><path d="M2 40 C12 36 16 26 14 14 C26 16 36 12 40 2"/><circle cx="20" cy="20" r="4"/></svg>
+      <div class="eyebrow reveal">دعوةٌ مِن القلب</div>
+      <h2 class="title reveal d1">أُبلِغُ أحبّتي وأهلَ مودّتي</h2>
+      <p class="poem reveal d2">
+        أُبلِغُ أحبّتي وأهلَ مودّتي... أنَّ أفراحنا قد أقبلت، وذروةَ فرحتي
+        قد أطلّت كما يُطلُّ الفجرُ على الدُّنيا بعد ليلٍ طويل.<br>
+        فها هي البيوتُ تتهيّأ، والقلوبُ تتوضّأ بالدعاءِ والرجاء،
+        والأيّامُ تنتظرُ أن تُزهِرَ بكم.
+      </p>
+      <div class="divider reveal d3"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4 2.3-7.4-6-4.6h7.6z" fill="currentColor"/></svg></div>
+    </div>
+  </section>
